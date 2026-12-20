@@ -6,6 +6,7 @@ import type { PokemonDTO } from "../dtos/pokemon.dto.js";
 // 1. Função que faz a busca na PokeAPI, recebe nome como parametro e promete devolver um PokemonDTO
 
 export async function buscarPokemonAPI(nome:string):Promise<PokemonDTO>{
+    const TIMEOUT_POKEAPI_MS = 5000;
     const nomePokemon = nome.trim().toLowerCase();    
     
     if(!nomePokemon){
@@ -15,7 +16,18 @@ export async function buscarPokemonAPI(nome:string):Promise<PokemonDTO>{
     const urlConsulta = `https://pokeapi.co/api/v2/pokemon/${nomePokemon}`
 
     //1. Fetch faz a consulta a PokeAPI
-    const resposta = await fetch(urlConsulta);
+    let resposta : Response;
+    try {
+        resposta = await fetch(urlConsulta,{
+            signal: AbortSignal.timeout(TIMEOUT_POKEAPI_MS)
+        });    
+    } catch (erro) {
+        if(erro instanceof Error && erro.name === 'TimeoutError'){
+            throw new Error ('A PokeAPI demorou demais para responder. Tente novamente mais tarde')
+        }
+        throw new Error('A PokeAPI está indisponível no momento. Tente mais tarde')
+    }
+    
 
     //2. trata erro 404 da pokeAPI antes de converter
     if(!resposta.ok){
