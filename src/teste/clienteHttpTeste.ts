@@ -7,7 +7,14 @@ const cliente = new Client({
 });
 
 const transporte = new StreamableHTTPClientTransport(
-    new URL("http://127.0.0.1:3333/mcp")
+    new URL("http://127.0.0.1:3333/mcp"),
+    {
+        requestInit: {
+            headers: {
+                Authorization: `Bearer ${process.env.MCP_TOKEN}`,
+            },
+        },
+    }
 );
 
 await cliente.connect(transporte);

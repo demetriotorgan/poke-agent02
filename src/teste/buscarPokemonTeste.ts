@@ -1,4 +1,4 @@
-import {buscarPokemonAPI} from '../src/adapters/pokeapi.adapter.js'
+import {buscarPokemonAPI} from '../adapters/pokeapi.adapter.js'
 //Teste do Adapter: npx tsx teste/buscarPokemonTeste.ts
 
 //1. Tesde de sucesso

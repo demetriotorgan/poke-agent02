@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
-    "cliente:dev": "npx tsx teste/clienteMcpTeste.ts"
+    "cliente:dev": "npx tsx src/teste/clienteMcpTeste.ts",
+    "http:dev": "tsx --env-file=.env src/http.ts",
+    "cliente:http": "tsx --env-file=.env src/teste/clienteHttpTeste.ts"
   },
   "keywords": [],
   "author": "",
