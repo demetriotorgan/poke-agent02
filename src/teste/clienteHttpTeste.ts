@@ -7,7 +7,7 @@ const cliente = new Client({
 });
 
 const transporte = new StreamableHTTPClientTransport(
-    new URL("http://127.0.0.1:3333/mcp"),
+    new URL(process.env.MCP_URL ?? "http://127.0.0.1:3333/mcp"),
     {
         requestInit: {
             headers: {
